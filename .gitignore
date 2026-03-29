@@ -1,0 +1,21 @@
+.idea/
+logs/
+
+# Maven / Java build output
+**/target/
+**/build/
+
+# IDE and OS files
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local env files
+.env
+.env.*
