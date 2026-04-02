@@ -18,7 +18,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
 
     private static final Logger log = LoggerFactory.getLogger(CorrelationIdFilter.class);
     private static final String CORRELATION_ID_HEADER = "X-Correlation-Id";
-    private static final String CORRELATION_ID_KEY = "correlationId";
+    public static final String CORRELATION_ID_KEY = "correlationId";
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,

@@ -6,6 +6,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
+import java.util.TimeZone;
+
 @SpringBootApplication
 @EnableFeignClients
 public class OrderServiceApplication {
@@ -14,8 +16,10 @@ public class OrderServiceApplication {
 
 	public static void main(String[] args) {
         log.info("Starting order-service application");
-        System.setProperty("user.timezone", "Asia/Kolkata");
+//        System.setProperty("user.timezone", "Asia/Kolkata");
+        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Kolkata"));
         SpringApplication.run(OrderServiceApplication.class, args);
+
         log.info("order-service application started successfully");
 	}
 
