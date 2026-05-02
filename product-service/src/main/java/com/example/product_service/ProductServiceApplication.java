@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.TimeZone;
+
 @SpringBootApplication
 public class ProductServiceApplication {
 
@@ -12,7 +14,8 @@ public class ProductServiceApplication {
 
 	public static void main(String[] args) {
         log.info("Starting product-service application");
-        System.setProperty("user.timezone", "Asia/Kolkata");
+//        System.setProperty("user.timezone", "Asia/Kolkata");
+        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Kolkata"));
         SpringApplication.run(ProductServiceApplication.class, args);
         log.info("product-service application started successfully");
 	}

@@ -24,7 +24,10 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
+
+//        log.info("Incoming request reaches to User Service :");
         String correlationId = resolveCorrelationId(request);
+        log.info("Incoming request reaches to User Service with correlation Id :: {} ",correlationId);
         long startTime = System.currentTimeMillis();
 
         MDC.put(CORRELATION_ID_KEY, correlationId);
@@ -42,6 +45,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         }
     }
 
+//    If the requet does not contain the correlationID so we already adding the correlation ID in API-Gateway
     private String resolveCorrelationId(HttpServletRequest request) {
         String correlationId = request.getHeader(CORRELATION_ID_HEADER);
         if (correlationId == null || correlationId.isBlank()) {

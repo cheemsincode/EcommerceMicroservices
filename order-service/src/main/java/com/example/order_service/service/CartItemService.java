@@ -3,10 +3,6 @@ package com.example.order_service.service;
 import com.example.order_service.dto.CartItemRequest;
 import com.example.order_service.dto.ProductDto;
 import com.example.order_service.dto.userdto;
-import com.example.order_service.httpInterfaceConfigs.ProductServiceHttpClient;
-import com.example.order_service.httpInterfaceConfigs.UserServiceHttpClient;
-import com.example.order_service.interserviceconfig.ProductFeignClient;
-import com.example.order_service.interserviceconfig.UserFeignClient;
 import com.example.order_service.model.CartItem;
 import com.example.order_service.repository.CartItemRepository;
 import jakarta.transaction.Transactional;
@@ -46,10 +42,10 @@ public class CartItemService {
 //    private final UserServiceClient userServiceClient;
 //    private final ProductFeignClient productFeignClient;
 //    private final UserFeignClient userFeignClient;
-    private final ProductServiceHttpClient productServiceHttpClient;
-    private final UserServiceHttpClient userServiceHttpClient;
+    private final RemoteCatalogClient remoteCatalogClient;
 
 
+//    Implementing CB : So here addToCart depends on user and product service if any of the services fail -> All fail
 
     public boolean addToCart(String userId, CartItemRequest cartRequest) {
         log.info("Starting add to cart workflow for userId={}, productId={}, quantity={}",
@@ -66,7 +62,7 @@ public class CartItemService {
 //        how do we do that we need to call Product-Service Rest endpoints here
 //        Optional<ProductDto> Optproduct = productServiceClient.getProductById(cartRequest.getProductId());
 //        Optional<ProductDto> Optproduct = productFeignClient.getProductById(cartRequest.getProductId());
-        Optional<ProductDto> Optproduct = productServiceHttpClient.getProductById(cartRequest.getProductId());
+        Optional<ProductDto> Optproduct = remoteCatalogClient.getProductById(cartRequest.getProductId());
         if (Optproduct.isEmpty()) {
             log.warn("Product validation failed during add to cart for productId={}", cartRequest.getProductId());
             return false;
@@ -84,7 +80,7 @@ public class CartItemService {
 //        Now ill need to look if user exist or not if exist then take it out and check the quantity
 //        Optional<userdto> optUser = userServiceClient.getUserById(userId);
 //        Optional<userdto> optUser = userFeignClient.getUserById(userId);
-        Optional<userdto> optUser = userServiceHttpClient.getUserById(userId);
+        Optional<userdto> optUser = remoteCatalogClient.getUserById(userId);
         if (optUser.isEmpty()) {
             log.warn("User validation failed during add to cart for userId={}", userId);
             return false;
@@ -126,7 +122,7 @@ public class CartItemService {
 //            here we have to create new one if one does not exist
             CartItem cartItem = new CartItem();
             cartItem.setUserId(userId);
-            cartItem.setProductId(cartItem.getProductId());
+            cartItem.setProductId(cartRequest.getProductId());
             cartItem.setProduct_price(existingProduct.getProduct_price());
             cartItem.setProduct_quantity(Math.toIntExact(cartRequest.getQuantity()));
             cartItemRepository.save(cartItem);

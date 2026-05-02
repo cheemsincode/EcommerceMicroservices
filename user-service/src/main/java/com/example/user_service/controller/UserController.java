@@ -47,7 +47,7 @@ public class UserController {
                 });
     }
 
-    @PostMapping("/users")
+    @PostMapping("/users/login")
     public ResponseEntity<String> createUser(@RequestBody UserRequest userRequest){
         logger.info("Received create user request for email={}", userRequest.getEmail());
         userService.addUser(userRequest);

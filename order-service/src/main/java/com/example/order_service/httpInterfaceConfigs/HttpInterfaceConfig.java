@@ -37,9 +37,9 @@ public class HttpInterfaceConfig {
 
     @Bean
     public UserServiceHttpClient getUserServiceHttpClient() {
-        log.info("Creating UserServiceHttpClient bean with baseUrl=http://localhost:8083/api/users");
+        log.info("Creating UserServiceHttpClient bean with baseUrl=http://localhost:8083/api");
         RestClient restClient = RestClient.builder()
-                .baseUrl("http://localhost:8083/api/users")
+                .baseUrl("http://localhost:8083/api")
                 .defaultRequest(requestHeadersSpec -> {
                     String correlationId = MDC.get(CORRELATION_ID_KEY);
                     if (correlationId != null && !correlationId.isBlank()) {
