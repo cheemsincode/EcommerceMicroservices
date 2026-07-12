@@ -30,8 +30,10 @@ public class CartController {
     @PostMapping("/addingToCart")
     public ResponseEntity<String> addToCart(@RequestHeader("x_user_id") String user_id ,
                                             @RequestBody CartItemRequest cartRequest){
+
             log.info("Received add to cart request for userId={}, productId={}, quantity={}",
                     user_id, cartRequest.getProductId(), cartRequest.getQuantity());
+
             boolean check = cartService.addToCart(user_id , cartRequest);
             if(!check){
                 log.warn("Add to cart failed for userId={}, productId={}", user_id, cartRequest.getProductId());

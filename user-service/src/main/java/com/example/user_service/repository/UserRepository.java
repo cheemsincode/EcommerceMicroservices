@@ -9,8 +9,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface UserRepository extends MongoRepository<User, String> {
     Logger log = LoggerFactory.getLogger(UserRepository.class);
 
+
+    Optional<User> findByEmailOrPhone(String email, String phone);
 }

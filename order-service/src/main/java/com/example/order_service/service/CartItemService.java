@@ -62,6 +62,7 @@ public class CartItemService {
 //        how do we do that we need to call Product-Service Rest endpoints here
 //        Optional<ProductDto> Optproduct = productServiceClient.getProductById(cartRequest.getProductId());
 //        Optional<ProductDto> Optproduct = productFeignClient.getProductById(cartRequest.getProductId());
+        // this remote catalog is just one layer of abstraction to direct remote calls with in service layer
         Optional<ProductDto> Optproduct = remoteCatalogClient.getProductById(cartRequest.getProductId());
         if (Optproduct.isEmpty()) {
             log.warn("Product validation failed during add to cart for productId={}", cartRequest.getProductId());

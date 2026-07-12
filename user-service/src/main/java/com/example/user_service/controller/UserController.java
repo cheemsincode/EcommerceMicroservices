@@ -1,8 +1,10 @@
 package com.example.user_service.controller;
 
 
+import com.example.user_service.dto.LoginDTO;
 import com.example.user_service.dto.UserRequest;
 import com.example.user_service.dto.UserResponse;
+import com.example.user_service.model.User;
 import com.example.user_service.service.UserService;
 import lombok.RequiredArgsConstructor;
 //import com.ecommerce.user.dto.UserRequest;
@@ -47,7 +49,8 @@ public class UserController {
                 });
     }
 
-    @PostMapping("/users/login")
+//    to create new user , register their details in db
+    @PostMapping("/users/register")
     public ResponseEntity<String> createUser(@RequestBody UserRequest userRequest){
         logger.info("Received create user request for email={}", userRequest.getEmail());
         userService.addUser(userRequest);
@@ -55,7 +58,17 @@ public class UserController {
         return ResponseEntity.created(URI.create("/users")).build();
     }
 
-//    Creating Update user And Delete user Controller Handler method
+//   login User
+//    data ; { user_id (email or user-name)  , user password }
+    @PostMapping("/users/login")
+    public ResponseEntity<UserResponse> login(@RequestBody LoginDTO loginDTO){
+        logger.info("Received login request for email={}", loginDTO.getUserID());
+        UserResponse user = userService.loginUser(loginDTO);
+        if(user == null){
+            return ResponseEntity.notFound().build();
+        }
 
+        return ResponseEntity.ok(user);
+    }
 
 }

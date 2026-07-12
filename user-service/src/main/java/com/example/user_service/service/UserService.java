@@ -1,8 +1,10 @@
 package com.example.user_service.service;
 
 import com.example.user_service.dto.AddressDTO;
+import com.example.user_service.dto.LoginDTO;
 import com.example.user_service.dto.UserRequest;
 import com.example.user_service.dto.UserResponse;
+import com.example.user_service.exceptions.InvalidCredentialsException;
 import com.example.user_service.model.Address;
 import com.example.user_service.model.User;
 import com.example.user_service.repository.UserRepository;
@@ -15,8 +17,11 @@ import lombok.RequiredArgsConstructor;
 //import com.ecommerce.user.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -28,6 +33,9 @@ public class UserService {
 //    List<User> users = new ArrayList<>();
 //    private int nextId = 1;
     private final UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
 
     public List<UserResponse> fetchAllUsers(){
@@ -82,6 +90,7 @@ public class UserService {
         user.setLastname(userRequest.getLastName());
         user.setEmail(userRequest.getEmail());
         user.setPhone(userRequest.getPhone());
+        user.setPassword(passwordEncoder.encode(userRequest.getPassword()));
         if(userRequest.getAddress()!=null){
 //            Address addressDTO = new AddressDTO();
 //            addressDTO.setStreet(userRequest.getAddress().getStreet());
@@ -100,6 +109,34 @@ public class UserService {
         return user;
     }
 
+//    here we have created a user
+//    public UserResponse loginUser(LoginDTO loginDTO) {
+//        Optional<User> optUser = Optional.of(userRepository.findByEmailOrPhone(loginDTO.getUserID(),
+//                loginDTO.getUserID()).orElseThrow(() -> new InvalidCredentialsException("Invalid credentials userid or password")));
+//        if (optUser.isPresent()) {
+//            User user = optUser.get();
+//            if (passwordEncoder.matches(loginDTO.getPassword(), user.getPassword())) {
+//                return mapUserToUserResponse(user);
+//            }
+//        }
+//        return mapUserToUserResponse(optUser.get());
+//    }
+
 ///   Here i will create an update function to update User details in Database
+    public UserResponse loginUser(LoginDTO loginDTO) {
+        User user = userRepository.findByEmailOrPhone(loginDTO.getUserID() , loginDTO.getUserID())
+                .orElseThrow(() -> new InvalidCredentialsException("Invalid credentials"));
+
+        boolean passwordMatches = passwordEncoder.matches(
+                loginDTO.getPassword(),
+                user.getPassword()
+        );
+
+        if (!passwordMatches) {
+            throw new InvalidCredentialsException("Invalid credentials");
+        }
+
+        return mapUserToUserResponse(user);
+    }
 
 }

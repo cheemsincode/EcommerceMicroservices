@@ -12,6 +12,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Encrypted;
 //import org.hibernate.annotations.CreationTimestamp;
 //import org.hibernate.annotations.UpdateTimestamp;
 
@@ -32,7 +33,9 @@ public class User {
     private String lastname;
     @Indexed(unique = true)
     private String email;
+    @Indexed(unique = true)
     private String phone;
+    private String password;
     private String roles = UserRole.CUSTOMER.toString();
 
     @CreationTimestamp
